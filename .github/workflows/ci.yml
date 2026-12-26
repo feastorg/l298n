@@ -14,6 +14,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -S tests -B build/tests
+
+      - name: Build
+        run: cmake --build build/tests --parallel
+
+      - name: Test
+        run: ctest --test-dir build/tests --output-on-failure
+
   examples:
     runs-on: ubuntu-latest
 
@@ -52,7 +68,7 @@ jobs:
   # needs ended as success or skipped. A job added above joins `needs:`.
   ok:
     if: always()
-    needs: [examples]
+    needs: [host-tests, examples]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
