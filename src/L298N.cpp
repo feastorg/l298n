@@ -16,6 +16,8 @@ void L298N::begin()
 
 void L298N::write(int16_t speed)
 {
+    // Clamp first: -(-32768) does not fit in an int16_t.
+    speed = constrain(speed, -255, 255);
     // Release any active braking state by setting proper direction signals.
     if (speed >= 0)
     {
@@ -28,8 +30,6 @@ void L298N::write(int16_t speed)
         digitalWrite(_in2Pin, HIGH);
         speed = -speed; // use absolute value for PWM duty cycle
     }
-    // Constrain speed to valid PWM range.
-    speed = constrain(speed, 0, 255);
     analogWrite(_enablePin, speed);
 }
 
