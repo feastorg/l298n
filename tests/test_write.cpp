@@ -23,5 +23,7 @@ int main()
   CHECK_PINS(HIGH, LOW, 255);
   motor.write(-256);
   CHECK_PINS(LOW, HIGH, 255);
+  motor.write(INT16_MIN); // -INT16_MIN does not fit in an int16_t
+  CHECK_PINS(LOW, HIGH, 255);
   return test_failures ? 1 : 0;
 }
