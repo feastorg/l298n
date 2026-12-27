@@ -16,7 +16,7 @@ extern int fake_pin_mode[256];
 extern int fake_pin_level[256]; // digitalWrite level or analogWrite duty
 
 inline void pinMode(uint8_t pin, uint8_t mode) { fake_pin_mode[pin] = mode; }
-inline void digitalWrite(uint8_t pin, uint8_t value) { fake_pin_level[pin] = value; }
+inline void digitalWrite(uint8_t pin, uint8_t value) { fake_pin_level[pin] = value ? HIGH : LOW; }
 inline void analogWrite(uint8_t pin, int value) { fake_pin_level[pin] = value; }
 
 #endif
